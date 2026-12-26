@@ -7,7 +7,17 @@ const SESSION_COOKIE_NAME = 'gohb_admin_session';
 const SESSION_DURATION_SECONDS = 60 * 60 * 12; // 12 horas
 
 const DEFAULT_SECRET = 'gohb-hotel-secret-key-salt-2026-secure-session-token';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '132435';
+const DEFAULT_ADMIN_PASSWORD = '132435';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD;
+
+if (process.env.NODE_ENV === 'production') {
+  if (!process.env.ADMIN_PASSWORD) {
+    console.warn('[SECURITY] ADMIN_PASSWORD no está definido en Vercel; se está usando el PIN por defecto.');
+  }
+  if (!process.env.ADMIN_SESSION_SECRET) {
+    console.warn('[SECURITY] ADMIN_SESSION_SECRET no está definido en Vercel; se está usando el secreto por defecto.');
+  }
+}
 
 function getSecret(): string {
   return process.env.ADMIN_SESSION_SECRET || DEFAULT_SECRET;
